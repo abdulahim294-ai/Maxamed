@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هولو فضائي كامل</title>
+<style>
+/* 🌌 الخلفية الفضائية */
+body {
+  margin: 0;
+  font-family: 'Tajawal', sans-serif;
+  background: radial-gradient(#000014, #0c001f);
+  overflow-x: hidden;
+  color: white;
+}
+
+/* ⭐ نجوم ونيبولا */
+.stars-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -10;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: starMove linear infinite;
+}
+@keyframes starMove {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(100vh);}
+}
+.nebula {
+  position: fixed;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(ellipse at 30% 30%, rgba(63,0,113,0.3) 0%, rgba(63,0,113,0) 70%),
+              radial-gradient(ellipse at 70% 60%, rgba(0,113,167,0.3) 0%, rgba(0,113,167,0) 70%);
+  filter: blur(40px);
+  animation: nebShift 60s infinite alternate ease-in-out;
+}
+@keyframes nebShift {
+  0% {transform: scale(1) rotate(0deg);}
+  100% {transform: scale(1.2) rotate(5deg);}
+}
+
+/* 🌟 أزرار هولو */
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 10px;
+  border: 2px solid #00ffa0;
+  border-radius: 12px;
+  background: rgba(0,24,55,0.5);
+  color: #00ffa0;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,255,136,0.5);
+  transition: all 0.3s ease;
+}
+.button:hover {
+  background: rgba(0,255,136,0.1);
+  box-shadow: 0 0 20px rgba(0,255,136,0.7);
+  transform: scale(1.05);
+}
+
+/* 🟦 مربعات الاختيار */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  margin: 10px;
+}
+.checkbox-container input[type="checkbox"] {
+  display: none;
+}
+.checkbox-container label {
+  position: relative;
+  padding-left: 35px;
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox-container label::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 25px; height: 25px;
+  border: 2px solid #00ffa0;
+  border-radius: 5px;
+  background: rgba(0,24,55,0.5);
+  box-shadow: 0 0 10px rgba(0,255,136,0.3);
+  transition: all 0.3s ease;
+}
+.checkbox-container input:checked + label::before {
+  background: #00ffa0;
+  box-shadow: 0 0 15px rgba(0,255,136,0.8);
+}
+
+/* 🔘 مفاتيح التبديل */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px; height: 34px;
+}
+.switch input { display:none; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 34px;
+  top:0; left:0; right:0; bottom:0;
+  transition: .4s;
+}
+.slider:before {
+  position: absolute;
+  content:"";
+  height: 26px; width: 26px;
+  left:4px; bottom:4px;
+  background: #00ffa0;
+  border-radius: 50%;
+  transition: .4s;
+}
+input:checked + .slider {
+  background-color: rgba(0,255,136,0.2);
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* 🃏 بطاقات */
+.card {
+  width: 200px; height: 120px;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(0,24,55,0.5);
+  border: 2px solid #00ffa0;
+  box-shadow: 0 0 15px rgba(0,255,136,0.5);
+  transition: transform 0.3s ease;
+}
+.card:hover { transform: rotateY(10deg) scale(1.05); }
+
+/* ⏳ محمل */
+.loader {
+  border: 5px solid rgba(0,24,55,0.3);
+  border-top: 5px solid #00ffa0;
+  border-radius: 50%;
+  width:50px; height:50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin { 0%{transform:rotate(0deg);}100%{transform:rotate(360deg);} }
+
+/* 🖊️ مدخلات */
+.input-field {
+  margin:10px;
+}
+.input-field input {
+  padding:10px;
+  border-radius:10px;
+  border:2px solid #00ffa0;
+  background: rgba(0,24,55,0.5);
+  color:white;
+  outline:none;
+  transition: all 0.3s ease;
+}
+.input-field input:focus {
+  border-color:#00ffa0;
+  box-shadow: 0 0 10px #00ffa0;
+}
+
+/* 🔘 أزرار راديو */
+.radio-container {
+  display: flex;
+  align-items: center;
+  margin:10px;
+}
+.radio-container input[type="radio"] { display:none; }
+.radio-container label {
+  position: relative;
+  padding-left:30px;
+  cursor:pointer;
+}
+.radio-container label::before {
+  content:"";
+  position:absolute;
+  left:0; top:0;
+  width:20px; height:20px;
+  border:2px solid #00ffa0;
+  border-radius:50%;
+  background: rgba(0,24,55,0.5);
+  transition: all 0.3s ease;
+}
+.radio-container input:checked + label::before {
+  background:#00ffa0;
+  box-shadow:0 0 10px #00ffa0;
+}
+
+/* 📋 الاستمارات */
+.form-container {
+  margin:20px;
+  padding:15px;
+  border:2px solid #00ffa0;
+  border-radius:15px;
+  background: rgba(0,24,55,0.5);
+}
+
+/* ✨ أنماط عامة */
+h2 { color:#00ffa0; }
+hr { border:1px dashed #00ffa0; }
+
+/* 🛸 تلميحات الأدوات */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.tooltip .tooltiptext {
+  visibility:hidden;
+  width:120px;
+  background-color: rgba(0,24,55,0.8);
+  color:#00ffa0;
+  text-align:center;
+  padding:5px;
+  border-radius:6px;
+  position:absolute;
+  z-index:1;
+  bottom:125%; left:50%;
+  transform:translateX(-50%);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.tooltip:hover .tooltiptext {
+  visibility:visible;
+  opacity:1;
+}
+
+/* 💡 ضوء */
+.light {
+  width:20px; height:20px;
+  border-radius:50%;
+  background:#00ffa0;
+  box-shadow:0 0 15px #00ffa0;
+  margin:10px;
+  display:inline-block;
+}
+</style>
+</head>
+<body>
+
+<div class="stars-container">
+  <div class="star" style="top:10%;left:5%;animation-duration:100s;"></div>
+  <div class="star" style="top:20%;left:30%;animation-duration:150s;"></div>
+  <div class="star" style="top:50%;left:70%;animation-duration:200s;"></div>
+</div>
+<div class="nebula"></div>
+
+<h2>الأزرار</h2>
+<button class="button">هولو زر</button>
+
+<h2>مربعات الاختيار</h2>
+<div class="checkbox-container">
+  <input type="checkbox" id="check1">
+  <label for="check1">تفعيل</label>
+</div>
+
+<h2>مفاتيح التبديل</h2>
+<label class="switch">
+  <input type="checkbox">
+  <span class="slider"></span>
+</label>
+
+<h2>بطاقات</h2>
+<div class="card">بطاقة فضائية</div>
+
+<h2>محمل</h2>
+<div class="loader"></div>
+
+<h2>مدخلات</h2>
+<div class="input-field">
+  <input type="text" placeholder="اكتب هنا">
+</div>
+
+<h2>أزرار راديو</h2>
+<div class="radio-container">
+  <input type="radio" id="radio1" name="rad">
+  <label for="radio1">اختيار 1</label>
+</div>
+
+<h2>استمارة</h2>
+<div class="form-container">
+  <input type="text" placeholder="اسمك">
+  <input type="email" placeholder="البريد">
+</div>
+
+<h2>تلميحات الأدوات</h2>
+<div class="tooltip">مرر هنا
+  <span class="tooltiptext">معلومة هولو</span>
+</div>
+
+<h2>ضوء</h2>
+<div class="light"></div>
+
+</body>
+</html>
